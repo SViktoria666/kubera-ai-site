@@ -13,6 +13,8 @@ category: "AI Automation"
 ---
 # AI and Skill Decay: How to Build a Team That Stays Sharp as Automation Grows
 
+When a team adopts development skills, keep a small reviewed set and a rollback record; [our UI-skill review](/blog/ai-slop-ui-skills-codex-claude-code-which-to-install) applies the same resilience principle to agent instructions.
+
 A well-built automation hands a team hours back every week. Invoices are coded, enquiries are triaged, and first drafts appear before anyone has opened the file. For a mid-size business that is real capacity. The question that rarely comes up at approval is what the routine used to do for the people doing it. Reconciling, drafting and triaging were not only output. They were repetition, and repetition is how people keep a feel for what normal looks like and when something is off.
 
 This article looks at what the 2026 evidence says about AI and skill decay, which is thinner than most headlines suggest, and then at how a mid-size European business can keep human judgment in use. It is general information, not HR advice. The frame is resilience. An AI-resilient team is not one that avoids AI. It is one whose work is designed so that the skills needed to supervise AI stay in regular use.

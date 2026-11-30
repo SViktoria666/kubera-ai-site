@@ -14,7 +14,7 @@ category: "AI Automation"
 
 # How to Build a Skill for Codex and Claude Code: A Step-by-Step Guide
 
-Short answer. A skill is a folder with a file called SKILL.md. The file has a short header that tells the agent when to use the skill, and a body that tells it how to do the work. Codex and Claude Code both read this format. To build one that works: do the task by hand with the agent first, write down the corrections you made, turn them into a short SKILL.md, then test it on three realistic requests and one request that should not trigger it. Keep the file small, put the surprises first, and add detail only where the agent got something wrong.
+Short answer. A skill is a folder with a file called SKILL.md. The file has a short header that tells the agent when to use the skill, and a body that tells it how to do the work. Codex and Claude Code both read this format. To build one that works: do the task by hand with the agent first, write down the corrections you made, turn them into a short SKILL.md, then test it on three realistic requests and one request that should not trigger it. Keep the file small, put the surprises first, and add detail only where the agent got something wrong. For a review checklist before a UI skill enters a project, see [our Role-Source-Reach check for UI skills](/blog/ai-slop-ui-skills-codex-claude-code-which-to-install).
 
 Any team that uses a coding agent for a few weeks ends up repeating itself. The same reminders before every release, the same format for a status report, the same warning about a database table that must be filtered a certain way. Each repetition costs minutes, and results drift as people phrase it differently.
 
