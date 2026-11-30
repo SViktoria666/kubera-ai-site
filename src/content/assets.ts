@@ -11,9 +11,9 @@ export const siteAssets: SiteAsset[] = [
   {
     name: "kubera-logo-main",
     sourceUrl: "local",
-    localPath: "/assets/logo/kubera-ai-logo-source.jpg",
+    localPath: "/assets/logo/kubera-ai-logo-approved.png",
     usage: "primary brand logo",
-    notes: "User-provided black/gold logo with KUBERA AI text and Living Systems subtitle.",
+    notes: "KUBERA APPROVED — PRIMARY BRAND LOGO. Lossless PNG encoding of the owner-approved source recovered from commit d659cc5bea172602af2a8bafac1a18bab7790f75; future replacement requires explicit owner approval.",
   },
   {
     name: "arrow-right",
