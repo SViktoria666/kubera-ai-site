@@ -312,6 +312,8 @@ If you want to understand what the right architecture looks like for your specif
 
 For a model-specific storage and retention check, see [Qwen4-Max: a European buyer's evidence check](/blog/qwen4-max-european-buyer-evidence-check).
 
+For the related question of encryption dependencies, retention and vendor answers, see [the 90-day post-quantum encryption plan for European businesses](/blog/ai-encryption-findings-90-day-plan-european-business).
+
 For a concrete example of the host, access path and exit questions around a mobile agent client, see [the Hermes Mobile security check](/blog/hermes-mobile-app-business-security-check).
 
 When a business considers keeping a local model as a fallback, [this open-weight licence, hardware and GDPR check](/blog/open-weights-fallback-stack-european-business-check) separates infrastructure control from licence and data obligations.
