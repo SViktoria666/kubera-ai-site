@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { buildCurrentPageContext, trackUmamiEvent } from "@/lib/analytics";
+import { buildCurrentPageContext, trackAnalyticsEvent as trackAnalyticsEvent } from "@/lib/analytics";
 
 const leadValues = [5, 15, 30, 60];
 const lostValues = [10, 20, 30, 40];
@@ -22,7 +22,7 @@ export function LossCalculator({ locale }: { locale: "en" | "ru" }) {
     }
 
     hasTrackedViewRef.current = true;
-    trackUmamiEvent("calculator_viewed", {
+    trackAnalyticsEvent("calculator_viewed", {
       ...buildCurrentPageContext(),
       calculator_id: "loss-calculator",
     });
@@ -40,7 +40,7 @@ export function LossCalculator({ locale }: { locale: "en" | "ru" }) {
     }
 
     hasStartedRef.current = true;
-    trackUmamiEvent("calculator_started", {
+    trackAnalyticsEvent("calculator_started", {
       ...buildCurrentPageContext(),
       calculator_id: "loss-calculator",
     });

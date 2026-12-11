@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { buildCurrentPageContext, trackUmamiEvent } from "@/lib/analytics";
+import { buildCurrentPageContext, trackAnalyticsEvent as trackAnalyticsEvent } from "@/lib/analytics";
 import { buildJourneyAnalyticsContext } from "@/lib/analytics/journey";
 
 export function ContactForm({ locale }: { locale: "en" | "ru" }) {
@@ -17,7 +17,7 @@ export function ContactForm({ locale }: { locale: "en" | "ru" }) {
     }
 
     hasOpenedRef.current = true;
-    trackUmamiEvent("contact_form_opened", {
+    trackAnalyticsEvent("contact_form_opened", {
       ...buildCurrentPageContext(),
       form_id: "contact_form",
     });
@@ -29,7 +29,7 @@ export function ContactForm({ locale }: { locale: "en" | "ru" }) {
     }
 
     hasStartedRef.current = true;
-    trackUmamiEvent("contact_form_started", {
+    trackAnalyticsEvent("contact_form_started", {
       ...buildCurrentPageContext(),
       form_id: "contact_form",
     });
@@ -40,7 +40,7 @@ export function ContactForm({ locale }: { locale: "en" | "ru" }) {
     setErrorMessage("");
     markStarted();
 
-    trackUmamiEvent("contact_form_submitted", {
+    trackAnalyticsEvent("contact_form_submitted", {
       ...buildCurrentPageContext(),
       form_id: "contact_form",
     });
@@ -52,7 +52,7 @@ export function ContactForm({ locale }: { locale: "en" | "ru" }) {
     if (whatsapp && !/^\+?[0-9][0-9\s().-]{5,58}$/.test(whatsapp)) {
       setStatus("error");
       setErrorMessage(isRu ? "Проверьте формат WhatsApp номера." : "Please check the WhatsApp phone format.");
-      trackUmamiEvent("contact_form_error", {
+      trackAnalyticsEvent("contact_form_error", {
         ...buildCurrentPageContext(),
         form_id: "contact_form",
         completion_state: "validation",
@@ -63,7 +63,7 @@ export function ContactForm({ locale }: { locale: "en" | "ru" }) {
     if (telegram && !/^@?[a-zA-Z0-9_]{5,32}$/.test(telegram)) {
       setStatus("error");
       setErrorMessage(isRu ? "Проверьте формат Telegram username." : "Please check the Telegram username format.");
-      trackUmamiEvent("contact_form_error", {
+      trackAnalyticsEvent("contact_form_error", {
         ...buildCurrentPageContext(),
         form_id: "contact_form",
         completion_state: "validation",
@@ -95,7 +95,7 @@ export function ContactForm({ locale }: { locale: "en" | "ru" }) {
     if (response.ok) {
       setStatus("sent");
       event.currentTarget.reset();
-      trackUmamiEvent("contact_form_success", {
+      trackAnalyticsEvent("contact_form_success", {
         ...buildCurrentPageContext(),
         form_id: "contact_form",
       });
@@ -104,7 +104,7 @@ export function ContactForm({ locale }: { locale: "en" | "ru" }) {
 
     const responsePayload = await response.json().catch(() => null);
     setStatus("error");
-    trackUmamiEvent("contact_form_error", {
+    trackAnalyticsEvent("contact_form_error", {
       ...buildCurrentPageContext(),
       form_id: "contact_form",
       completion_state: "delivery_error",

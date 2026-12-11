@@ -1,6 +1,5 @@
 import { getAnalyticsTrafficClass, type AnalyticsTrafficClass } from "./analytics/traffic.ts";
 import { recordJourneyEvent } from "./analytics/journey.ts";
-import { getBrowserAnalyticsConfig } from "./analytics/runtime-config.ts";
 
 export type AnalyticsPageLanguage = "en" | "ru" | "es" | "other";
 
@@ -73,19 +72,6 @@ export type PageContext = {
   case_slug?: string;
 };
 
-declare global {
-  interface Window {
-    umami?: {
-      track: (event?: string | Record<string, unknown>, data?: Record<string, unknown>) => void;
-      identify?: (...args: unknown[]) => void;
-    };
-    __kuberaAnalyticsQueue?: Array<{ eventName: AnalyticsEventName; properties: AnalyticsProperties }>;
-  }
-}
-
-const productionDomains = new Set(["www.kubera-automation.com", "kubera-automation.com"]);
-const fallbackUmamiScriptUrl = "https://analytics.kubera-automation.com/script.js";
-const fallbackUmamiWebsiteId = "a866bd55-0014-4f23-8678-6a38d4208966";
 const nonLanguageRootSegments = new Set([
   "blog",
   "cases",
@@ -101,59 +87,7 @@ const nonLanguageRootSegments = new Set([
 ]);
 
 export function isAnalyticsEnabled() {
-  if (typeof window !== "undefined") {
-    return getBrowserAnalyticsConfig()?.enabled ?? false;
-  }
-
-  const scriptUrl = getUmamiScriptUrl();
-  const websiteId = getUmamiWebsiteId();
-
-  return (
-    typeof process !== "undefined" &&
-    process.env.NODE_ENV !== "development" &&
-    Boolean(scriptUrl) &&
-    Boolean(websiteId)
-  );
-}
-
-export function getUmamiScriptUrl() {
-  if (typeof window !== "undefined") {
-    return getBrowserAnalyticsConfig()?.scriptUrl ?? fallbackUmamiScriptUrl;
-  }
-
-  return process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL?.trim() || fallbackUmamiScriptUrl;
-}
-
-export function getUmamiWebsiteId() {
-  if (typeof window !== "undefined") {
-    return getBrowserAnalyticsConfig()?.websiteId ?? fallbackUmamiWebsiteId;
-  }
-
-  return process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID?.trim() || fallbackUmamiWebsiteId;
-}
-
-export function getAnalyticsDomains() {
-  if (typeof window !== "undefined") {
-    const browserConfig = getBrowserAnalyticsConfig();
-    if (browserConfig?.domains) {
-      return browserConfig.domains;
-    }
-
-    const domains = new Set(productionDomains);
-    if (window.location.hostname.endsWith(".vercel.app")) {
-      domains.add(window.location.hostname);
-    }
-
-    return Array.from(domains).join(",");
-  }
-
-  const domains = new Set(productionDomains);
-
-  if (typeof process !== "undefined" && process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL) {
-    domains.add(process.env.VERCEL_URL.trim());
-  }
-
-  return Array.from(domains).join(",");
+  return false;
 }
 
 export function normalizePathname(pathname: string) {
@@ -383,8 +317,8 @@ export function sanitizeAnalyticsProperties(properties: AnalyticsProperties = {}
   );
 }
 
-export function trackUmamiEvent(eventName: AnalyticsEventName, properties: AnalyticsProperties = {}) {
-  if (!isAnalyticsEnabled() || typeof window === "undefined") {
+export function trackAnalyticsEvent(eventName: AnalyticsEventName, properties: AnalyticsProperties = {}) {
+  if (typeof window === "undefined") {
     return false;
   }
 
@@ -392,60 +326,15 @@ export function trackUmamiEvent(eventName: AnalyticsEventName, properties: Analy
     recordJourneyEvent(eventName, sanitizeAnalyticsProperties(properties));
   }
 
-  const tracker = window.umami;
-  if (!tracker || typeof tracker.track !== "function") {
-    window.__kuberaAnalyticsQueue = window.__kuberaAnalyticsQueue || [];
-    window.__kuberaAnalyticsQueue.push({
-      eventName,
-      properties: sanitizeAnalyticsProperties(properties),
-    });
-    return false;
-  }
-
-  tracker.track(eventName, sanitizeAnalyticsProperties(properties));
-  return true;
+  return false;
 }
 
 export function flushQueuedAnalyticsEvents() {
-  if (!isAnalyticsEnabled() || typeof window === "undefined") {
-    return 0;
-  }
-
-  const tracker = window.umami;
-  const queue = window.__kuberaAnalyticsQueue || [];
-
-  if (!tracker || typeof tracker.track !== "function" || queue.length === 0) {
-    return 0;
-  }
-
-  let flushed = 0;
-  while (queue.length > 0) {
-    const entry = queue.shift();
-    if (!entry) {
-      continue;
-    }
-
-    tracker.track(entry.eventName, sanitizeAnalyticsProperties(entry.properties));
-    flushed += 1;
-  }
-
-  return flushed;
+  return 0;
 }
 
 export function shouldTrackAnalyticsInBrowser() {
-  if (!isAnalyticsEnabled()) {
-    return false;
-  }
-
-  if (typeof navigator === "undefined") {
-    return false;
-  }
-
-  if (navigator.doNotTrack === "1" || (window as Window & { doNotTrack?: string }).doNotTrack === "1") {
-    return false;
-  }
-
-  return true;
+  return false;
 }
 
 export function buildCurrentPageContext() {

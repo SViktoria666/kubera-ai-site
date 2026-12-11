@@ -8,7 +8,7 @@ import { buildAssistantConversationMemory } from "@/lib/ai/conversation-memory";
 import { detectAssistantLocaleFromText, getAssistantUiCopy, normalizeAssistantLocale } from "@/lib/ai/assistant-localization";
 import type { AssistantLeadDraft, AssistantLocale, AssistantMessage } from "@/lib/ai/types";
 import type { JourneyAnalyticsContext } from "@/lib/analytics/journey-types";
-import { buildCurrentPageContext, getPageLanguage, trackUmamiEvent } from "@/lib/analytics";
+import { buildCurrentPageContext, getPageLanguage, trackAnalyticsEvent as trackAnalyticsEvent } from "@/lib/analytics";
 import { buildJourneyAnalyticsContext } from "@/lib/analytics/journey";
 
 type AssistantSessionPhase = "closed" | "active" | "waiting_for_response" | "collecting_contacts" | "submitting_lead" | "transient_error" | "completed";
@@ -399,13 +399,13 @@ export function AiAssistantWidget({ enabled }: AiAssistantWidgetProps) {
     activeRequestRef.current += 1;
 
     if (hadActiveConversation) {
-      trackUmamiEvent("assistant_closed_with_active_conversation", {
+      trackAnalyticsEvent("assistant_closed_with_active_conversation", {
         ...buildCurrentPageContext(),
         conversation_stage: getConversationStage(sessionPhase, submitted),
       });
     }
 
-    trackUmamiEvent("ai_assistant_closed", {
+    trackAnalyticsEvent("ai_assistant_closed", {
       ...buildCurrentPageContext(),
       conversation_stage: submitted ? "submitted" : "exploring",
     });
@@ -429,7 +429,7 @@ export function AiAssistantWidget({ enabled }: AiAssistantWidgetProps) {
     setIsLoading(true);
 
     if (source === "manual") {
-      trackUmamiEvent("assistant_retry_clicked", {
+      trackAnalyticsEvent("assistant_retry_clicked", {
         ...turn.pageContext,
         conversation_stage: getConversationStage(currentPhase, turn.requestPayload.submissionCompleted),
       });
@@ -437,7 +437,7 @@ export function AiAssistantWidget({ enabled }: AiAssistantWidgetProps) {
 
     if (shouldTrackContactResumed && turn.hadContactData && !hasTrackedContactResumedRef.current) {
       hasTrackedContactResumedRef.current = true;
-      trackUmamiEvent("assistant_contact_collection_resumed", {
+      trackAnalyticsEvent("assistant_contact_collection_resumed", {
         ...turn.pageContext,
         conversation_stage: "contact_collection",
       });
@@ -481,11 +481,11 @@ export function AiAssistantWidget({ enabled }: AiAssistantWidgetProps) {
 
         if (hasLeadContactData(nextLead) && !hasTrackedContactStepRef.current) {
           hasTrackedContactStepRef.current = true;
-          trackUmamiEvent("assistant_contact_collection_started", {
+          trackAnalyticsEvent("assistant_contact_collection_started", {
             ...turn.pageContext,
             conversation_stage: "contact_collection",
           });
-          trackUmamiEvent("ai_assistant_contact_step_started", {
+          trackAnalyticsEvent("ai_assistant_contact_step_started", {
             ...turn.pageContext,
             conversation_stage: "contact_collection",
           });
@@ -493,7 +493,7 @@ export function AiAssistantWidget({ enabled }: AiAssistantWidgetProps) {
 
         if (nextSubmitted && !hasTrackedSubmittedRef.current) {
           hasTrackedSubmittedRef.current = true;
-          trackUmamiEvent("ai_assistant_submitted", {
+          trackAnalyticsEvent("ai_assistant_submitted", {
             ...turn.pageContext,
             submission_completed: true,
             conversation_stage: "submitted",
@@ -501,7 +501,7 @@ export function AiAssistantWidget({ enabled }: AiAssistantWidgetProps) {
         }
 
         if (failure) {
-          trackUmamiEvent("assistant_retry_success", {
+          trackAnalyticsEvent("assistant_retry_success", {
             ...turn.pageContext,
             conversation_stage: getConversationStage(nextPhase, nextSubmitted),
             error_category: failure.category,
@@ -544,7 +544,7 @@ export function AiAssistantWidget({ enabled }: AiAssistantWidgetProps) {
       message: getTemporaryErrorMessage(sessionLocale),
     });
 
-    trackUmamiEvent("assistant_error", {
+    trackAnalyticsEvent("assistant_error", {
       ...turn.pageContext,
       conversation_stage: getConversationStage("transient_error", turn.requestPayload.submissionCompleted),
       error_category: nextFailure.category,
@@ -590,13 +590,13 @@ export function AiAssistantWidget({ enabled }: AiAssistantWidgetProps) {
 
     if (!hasStartedRef.current) {
       hasStartedRef.current = true;
-      trackUmamiEvent("ai_assistant_started", {
+      trackAnalyticsEvent("ai_assistant_started", {
         ...pageContext,
         conversation_stage: getConversationStage(nextPhase, nextSubmitted),
       });
     }
 
-    trackUmamiEvent("ai_assistant_message_sent", {
+    trackAnalyticsEvent("ai_assistant_message_sent", {
       ...pageContext,
       conversation_stage: getConversationStage(nextPhase, nextSubmitted),
     });
@@ -645,7 +645,7 @@ export function AiAssistantWidget({ enabled }: AiAssistantWidgetProps) {
 
           startFreshSession();
           setIsOpen(true);
-          trackUmamiEvent("ai_assistant_opened", {
+          trackAnalyticsEvent("ai_assistant_opened", {
             ...buildCurrentPageContext(),
             conversation_stage: "initial",
           });

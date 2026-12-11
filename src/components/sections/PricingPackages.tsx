@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { VideoShowcaseCard } from "@/components/sections/VideoShowcaseCard";
-import { buildCurrentPageContext, trackUmamiEvent } from "@/lib/analytics";
+import { buildCurrentPageContext, trackAnalyticsEvent as trackAnalyticsEvent } from "@/lib/analytics";
 
 type PricingPackage = {
   badge?: string;
@@ -146,7 +146,7 @@ export function PricingPackages({ locale }: { locale: "en" | "ru" }) {
     }
 
     hasTrackedViewRef.current = true;
-    trackUmamiEvent("pricing_viewed", {
+    trackAnalyticsEvent("pricing_viewed", {
       ...buildCurrentPageContext(),
     });
   }, []);
@@ -188,11 +188,11 @@ export function PricingPackages({ locale }: { locale: "en" | "ru" }) {
                   href={item.href}
                   onClick={() => {
                     const pageContext = buildCurrentPageContext();
-                    trackUmamiEvent("pricing_package_clicked", {
+                    trackAnalyticsEvent("pricing_package_clicked", {
                       ...pageContext,
                       package_name: item.name,
                     });
-                    trackUmamiEvent("pricing_cta_clicked", {
+                    trackAnalyticsEvent("pricing_cta_clicked", {
                       ...pageContext,
                       package_name: item.name,
                     });

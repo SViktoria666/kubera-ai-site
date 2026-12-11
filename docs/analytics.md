@@ -1,6 +1,6 @@
 # Kubera AI Analytics
 
-Umami is the production analytics layer for Kubera AI. It is loaded globally from the shared site shell so it covers all current and future pages without editing each route.
+Third-party analytics is suspended for Kubera AI. Umami was permanently decommissioned in December 2026 after a security incident. The site does not load an external analytics script or send analytics events to an external service.
 
 ## What Victoria can see
 
@@ -170,36 +170,22 @@ Rules:
 - `demo` - Демо
 - `other` - Другая страница
 
-## Where Victoria looks in Umami
+## Historical data
 
-- Countries and regions: Geography
-- Exact pages: Pages
-- English vs Russian pages: Pages, filtered by `/ru` and English routes
-- Traffic sources: Referrers and UTM reports
-- Session duration: Sessions and Pages
-- Calculator usage: Events and Goals
-- AI assistant usage: Events and Goals
-- Conversions: Goals and Boards
+Historical Umami data is preserved only as restricted forensic evidence and a reviewed recovery export. It is not connected to the website and must not be restored to production without a separate owner-approved migration.
 
 ## Operational rules
 
-- Tracker loads asynchronously from the shared site shell.
-- No paid Umami features are used.
-- No analytics payload contains PII.
-- Analytics failures must not break rendering, forms, calculator behavior, or the assistant.
+- No third-party analytics script is loaded.
+- No analytics payload is sent from the browser.
+- Forms, calculator behavior, navigation and the assistant do not depend on analytics availability.
 
 ## Disable analytics safely
 
-To disable analytics without breaking the site:
-
-1. Remove or clear `NEXT_PUBLIC_UMAMI_SCRIPT_URL`.
-2. Remove or clear `NEXT_PUBLIC_UMAMI_WEBSITE_ID`.
-3. Redeploy the website.
-
-The website continues to work because the tracker is optional.
+Analytics is disabled in source and deployment configuration. Do not reintroduce a third-party tracker without a security review, owner approval, and an independent release-gate verification.
 
 ## Rollback
 
 - Revert the website commit that introduced the assistant lifecycle fix or analytics change.
-- Leave Umami historical data intact.
+- Keep the restricted forensic archive and reviewed recovery export separate from production.
 - Do not touch NocoDB or n8n unless the rollback explicitly includes them.
