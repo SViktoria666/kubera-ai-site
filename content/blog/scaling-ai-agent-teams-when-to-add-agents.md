@@ -1,5 +1,5 @@
 ---
-title: "AI Agent Teams: When Adding More Agents Pays Off"
+title: "Scaling AI Agent Teams: When to Add More Agents and What to Control First"
 slug: "scaling-ai-agent-teams-when-to-add-agents"
 description: "More AI agents can speed up work, with diminishing returns. When mid-size European businesses should add agents and what to control first."
 seoTitle: "AI Agent Teams: When Adding More Agents Pays Off"
