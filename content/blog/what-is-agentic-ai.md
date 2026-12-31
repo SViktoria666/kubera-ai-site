@@ -16,6 +16,8 @@ category: "AI Automation"
 
 There is a meaningful difference between an AI that answers a question and an AI that gets something done.
 
+That distinction matters even more as forecasts turn to longer-running work; see [2027: The Year AI Stops Answering and Starts Working](/blog/2027-ai-stops-answering-starts-working) for the business implications.
+
 For the past several years, most business interactions with AI have been in the first category. A team member asks ChatGPT to draft an email. A customer types a question into a chatbot and gets a response. Someone uploads a document and asks for a summary. In each case, the AI produces output — text, a response, a summary — and the human decides what to do with it.
 
 Agentic AI works differently. Instead of only producing output for a human to act on, it can also take action itself: planning a sequence of steps, using tools, interacting with external systems, checking results, and adjusting within defined boundaries.

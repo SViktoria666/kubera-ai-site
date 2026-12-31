@@ -17,6 +17,8 @@ category: "AI Automation"
 
 The first AI agent in a business often earns its place quickly. It reads incoming requests or checks an invoice against a purchase order, and the team gets hours back. Then the queue grows and someone suggests the obvious next move: add more agents.
 
+For the wider question of what 2027 forecasts mean for a business, see [2027: The Year AI Stops Answering and Starts Working](/blog/2027-ai-stops-answering-starts-working).
+
 That move can work very well. It can also multiply cost and coordination while finished output barely changes. The difference depends on how the work is shaped, what the agents share and who can see what they are doing.
 
 A December 2026 report from the Anthropic Institute looks at this question from inside one company that runs agents at very large scale. This article translates it for a mid-size European business deciding whether to go from one agent to several.
