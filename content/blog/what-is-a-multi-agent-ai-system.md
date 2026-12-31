@@ -18,6 +18,8 @@ A vendor pitch built around "multi-agent orchestration" carries an implicit sugg
 
 This article covers what a multi-agent system actually is, what the real evidence shows about how these projects perform, and how to work out whether your business genuinely needs one or is being sold complexity it doesn't.
 
+For the practical question of when a team should grow, see [Scaling AI Agent Teams: When to Add More Agents and What to Control First](/blog/scaling-ai-agent-teams-when-to-add-agents).
+
 ## What a multi-agent system actually is
 
 A single AI agent uses a language model to take actions toward a goal, calling tools, checking information, making a sequence of decisions, rather than just answering one question. We cover what distinguishes this from a simple chatbot in [AI Agent vs Chatbot](/blog/ai-agent-vs-chatbot) and go deeper on the broader category in [What Is Agentic AI?](/blog/what-is-agentic-ai).

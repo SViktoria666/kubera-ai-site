@@ -149,6 +149,8 @@ Sometimes. In OpenAI's simulated test, one model did so in 11 of 80 samples and 
 
 No. It means the boundaries between agents need to be designed. Teams with scoped permissions, separate identities and human approval on consequential actions can use agent teams effectively.
 
+Those controls should be in place before adding parallel capacity; see [Scaling AI Agent Teams: When to Add More Agents and What to Control First](/blog/scaling-ai-agent-teams-when-to-add-agents).
+
 ### Which model is safest for multi-agent work?
 
 We cannot say. The published numbers we found cover OpenAI models only, and one model that looked better overall performed worse on this specific test. Run your own test for the models you use.

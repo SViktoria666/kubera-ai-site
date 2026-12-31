@@ -123,6 +123,8 @@ An undeclared agent that behaves like a customer is a customer's tool. The aim i
 
 For your own staff's AI tools, see [shadow AI risk](/blog/shadow-ai-business-risk-europe), and for where approval steps belong, [AI agent autonomy and human-in-the-loop](/blog/ai-agent-autonomy-human-in-the-loop). The [AI agent security guide](/blog/ai-agents-taking-orders-from-other-agents) applies the same command, data and signal distinction to agents working together. For data-handling controls, see [AI data safety for European businesses](/blog/ai-data-safety-european-businesses).
 
+For the scaling decision behind those permission boundaries, see [Scaling AI Agent Teams: When to Add More Agents and What to Control First](/blog/scaling-ai-agent-teams-when-to-add-agents).
+
 Before you choose an agent framework for this boundary, check its licence and hosting terms with the [AI agent and automation licence check](/blog/is-it-really-open-source-ai-agent-licence-check).
 
 ## The disclosure side
